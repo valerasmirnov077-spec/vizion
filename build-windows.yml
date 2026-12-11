@@ -1,0 +1,19 @@
+name: build-windows-exe
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r requirements.txt pyinstaller
+      - run: python make_demo.py demo_ct
+      - run: python make_demo_brain.py demo_brain
+      - run: python -m PyInstaller --noconfirm --clean ct_reader.spec
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CT-Reader-windows
+          path: dist/CT Reader
